@@ -11,5 +11,5 @@ import com.conde.danikka.R
 
 @Composable
 fun DanikkaLogo() {
-    Image(painter = painterResource(id = R.drawable.danikka_dark), contentDescription = "Danikka Logo", modifier = Modifier.width(275.dp).absolutePadding(0.dp, 100.dp))
+    Image(painter = painterResource(id = R.drawable.danikka_dark), contentDescription = "Danikka Logo", modifier = Modifier.width(275.dp))
 }
