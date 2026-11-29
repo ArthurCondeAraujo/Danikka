@@ -17,21 +17,14 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.conde.danikka.ui.theme.DarkInputBackground
 import com.conde.danikka.ui.theme.DarkText
 
 @Composable
 fun EulaReader () {
-    LazyColumn (Modifier.background(color = Color.White).width(300.dp).height(350.dp), horizontalAlignment = Alignment.Start) {
-        item { Text(buildAnnotatedString {
-            withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                append("1. Apresentação e finalidade\n")
-            }
-            append("Bem-vinda à DevApps. Esta proposta de aplicativo busca apoiar a participação feminina na área de Tecnologia da Informação, aproximando usuárias de informações, iniciativas de formação e oportunidades de desenvolvimento profissional. Estes Termos explicam as regras previstas para a utilização da plataforma e os cuidados necessários para uma experiência respeitosa e segura.")
-            withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                append(" Termos de serviço e Política de privacidade.")
-            }
-        }
-        )
+    LazyColumn (Modifier.background(color = DarkInputBackground).width(300.dp).height(350.dp), horizontalAlignment = Alignment.Start) {
+        item {
+            EulaText()
         }
     }
 }
