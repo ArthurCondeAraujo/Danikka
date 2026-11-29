@@ -17,9 +17,10 @@ fun HomePage_BG(){
         Image(
             painter = painterResource(id = R.drawable.background_homepage),
             contentDescription = "Background HomePage",
-            contentScale = ContentScale.FillWidth,
+            contentScale = ContentScale.FillHeight,
             modifier = Modifier.matchParentSize()
 
         )
+
     }
 }
