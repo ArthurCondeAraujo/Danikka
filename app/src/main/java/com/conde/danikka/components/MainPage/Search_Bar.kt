@@ -11,14 +11,15 @@ import androidx.compose.ui.Modifier
 import com.conde.danikka.constants.TextFieldShape
 import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.Color
-
+import androidx.compose.ui.unit.dp
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search_1(
+fun CompSearchBar(
     items: List<String> = emptyList(),
-    onSearch: (String) -> Unit = {}
+    onSearch: (String) -> Unit = {},
+    width: Int
 ) {
 
 
@@ -71,7 +72,7 @@ fun Search_1(
     SearchBar(
         state = searchBarState,
         inputField = inputField,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.width(width.dp),
         shape = TextFieldShape,
         colors = SearchBarDefaults.colors(
             containerColor = Color(0xFF24173D),
