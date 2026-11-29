@@ -1,7 +1,6 @@
 package com.conde.danikka.components.LoginPage
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
