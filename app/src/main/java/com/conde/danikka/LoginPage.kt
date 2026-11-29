@@ -2,7 +2,9 @@ package com.conde.danikka
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -19,6 +21,7 @@ import com.conde.danikka.components.LoginPage.PasswordChangeText
 import com.conde.danikka.components.LoginPage.RegisterText
 import com.conde.danikka.components.LoginPage.SecureTextField
 import com.conde.danikka.components.testing.logTest
+import com.conde.danikka.constants.DefaultButtonColors
 import com.conde.danikka.ui.theme.DarkBackground
 
 @Composable
@@ -30,13 +33,14 @@ fun LoginPage(
     LoginPageBG()
     Column( horizontalAlignment = Alignment.CenterHorizontally) {
         Column() {
+            Spacer(Modifier.height(100.dp))
             DanikkaLogo()
         }
         Column(modifier = Modifier.width(IntrinsicSize.Max) .onGloballyPositioned{ coordinates -> logTest("Divider", "Width ${coordinates.size.width}") }, horizontalAlignment = Alignment.CenterHorizontally ) {
             NameTextField()
             SecureTextField()
             PasswordChangeText()
-            GeneralButton(onLogin, 325 ) { Text("Entrar") }
+            GeneralButton(onLogin, 325, content = {Text("Entrar")}, colors = DefaultButtonColors)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalDivider (
