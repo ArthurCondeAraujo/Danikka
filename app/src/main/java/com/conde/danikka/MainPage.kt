@@ -67,6 +67,11 @@ fun MainPage(){
             Row() {
                 DanikkaLogo()
             }
+
+            Row() {
+                Spacer(Modifier.height(50.dp))
+                Search_1 {}
+            }
         }
     }
 }
