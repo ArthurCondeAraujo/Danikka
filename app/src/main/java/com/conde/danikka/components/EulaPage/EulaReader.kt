@@ -21,7 +21,7 @@ import com.conde.danikka.ui.theme.DarkText
 
 @Composable
 fun EulaReader () {
-    LazyColumn (Modifier.background(color = Color.White).width(300.dp).height(750.dp), horizontalAlignment = Alignment.Start) {
+    LazyColumn (Modifier.background(color = Color.White).width(300.dp).height(350.dp), horizontalAlignment = Alignment.Start) {
         item { Text(buildAnnotatedString {
             withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
                 append("1. Apresentação e finalidade\n")
