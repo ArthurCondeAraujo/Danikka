@@ -18,13 +18,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.DefaultAlpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.conde.danikka.components.General.GeneralButton
 import com.conde.danikka.components.LoginPage.DanikkaLogo
+import com.conde.danikka.components.MainPage.CompSearchBar
 import com.conde.danikka.components.MainPage.HomePage_BG
-import com.conde.danikka.components.MainPage.Search_1
 import com.conde.danikka.components.testing.placeholder
+import com.conde.danikka.constants.DefaultButtonColors
 import com.conde.danikka.ui.theme.DarkBackground
 
 @Composable
@@ -68,9 +70,26 @@ fun MainPage(){
                 DanikkaLogo()
             }
 
+            Spacer(Modifier.height(15.dp))
             Row() {
-                Spacer(Modifier.height(50.dp))
-                Search_1 {}
+                Spacer(Modifier.width(15.dp))
+                CompSearchBar(width = 230, height = 45)
+
+                Spacer(Modifier.width(20.dp))
+                GeneralButton(
+                    onClick = {},
+                    content = {
+                        Icon(
+                            painter = painterResource(id = R.drawable.filter_icon),
+                            contentDescription = ("asdfas"),
+                            tint = null,
+                            modifier = Modifier.size(45.dp)
+                        )
+                    },
+                    width = 60,
+                    colors = DefaultButtonColors
+                    )
+                Spacer(Modifier.width(15.dp))
             }
         }
     }

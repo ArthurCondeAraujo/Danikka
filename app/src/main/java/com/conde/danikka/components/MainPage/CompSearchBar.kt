@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 fun CompSearchBar(
     items: List<String> = emptyList(),
     onSearch: (String) -> Unit = {},
-    width: Int
+    width: Int,
+    height: Int
 ) {
 
 
@@ -72,7 +73,7 @@ fun CompSearchBar(
     SearchBar(
         state = searchBarState,
         inputField = inputField,
-        modifier = Modifier.width(width.dp),
+        modifier = Modifier.width(width.dp) .height(height.dp) .padding(0.dp),
         shape = TextFieldShape,
         colors = SearchBarDefaults.colors(
             containerColor = Color(0xFF24173D),
