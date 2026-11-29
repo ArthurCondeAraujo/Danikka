@@ -56,6 +56,7 @@ fun NavigationSetup () {
             }
             composable ("eula") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
+                EulaPage()
             }
         }
         navigation(
