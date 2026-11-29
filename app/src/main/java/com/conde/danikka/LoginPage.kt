@@ -5,13 +5,14 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
+import com.conde.danikka.components.General.GeneralButton
 import com.conde.danikka.components.LoginPage.DanikkaLogo
-import com.conde.danikka.components.LoginPage.LoginButton
 import com.conde.danikka.components.LoginPage.LoginPageBG
 import com.conde.danikka.components.LoginPage.NameTextField
 import com.conde.danikka.components.LoginPage.PasswordChangeText
@@ -35,7 +36,7 @@ fun LoginPage(
             NameTextField()
             SecureTextField()
             PasswordChangeText()
-            LoginButton(onLogin)
+            GeneralButton(onLogin, 325 ) { Text("Entrar") }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalDivider (

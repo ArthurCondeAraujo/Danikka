@@ -5,11 +5,13 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
+import com.conde.danikka.components.General.GeneralButton
 import com.conde.danikka.components.LoginPage.LoginPageBG
 import com.conde.danikka.components.RegisterPage.BirthdayField
 import com.conde.danikka.components.RegisterPage.DanikkaLogo2
@@ -17,7 +19,6 @@ import com.conde.danikka.components.RegisterPage.EmailField
 import com.conde.danikka.components.RegisterPage.EulaText
 import com.conde.danikka.components.RegisterPage.LoginText
 import com.conde.danikka.components.RegisterPage.NameCreationField
-import com.conde.danikka.components.RegisterPage.RegisterButton
 import com.conde.danikka.components.RegisterPage.SecureTextField2
 import com.conde.danikka.components.testing.logTest
 import com.conde.danikka.ui.theme.DarkBackground
@@ -40,7 +41,7 @@ fun RegisterPage(
             SecureTextField2()
             BirthdayField()
             EulaText(onNavEula)
-            RegisterButton(onRegister)
+            GeneralButton(onRegister, 325) { Text("Registrar") }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalDivider (
