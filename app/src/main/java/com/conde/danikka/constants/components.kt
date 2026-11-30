@@ -2,6 +2,12 @@ package com.conde.danikka.constants
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.runtime.Composable
+import com.conde.danikka.ui.theme.DarkInputBackground
+import com.conde.danikka.ui.theme.DarkInputBorder
+import com.conde.danikka.ui.theme.DarkInputText
 import com.conde.danikka.ui.theme.DarkRegisterButton
 import com.conde.danikka.ui.theme.DarkText
 
@@ -12,4 +18,14 @@ val DefaultButtonColors =  ButtonColors(
     contentColor = DarkText,
     disabledContainerColor = DarkRegisterButton,
     disabledContentColor = DarkText
+)
+
+@Composable
+fun GeneralTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = DarkInputBackground,
+    unfocusedContainerColor = DarkInputBackground,
+    focusedTextColor = DarkInputText,
+    focusedBorderColor = DarkInputBorder,
+    unfocusedBorderColor = DarkInputBorder,
+    unfocusedTextColor = DarkInputText
 )
