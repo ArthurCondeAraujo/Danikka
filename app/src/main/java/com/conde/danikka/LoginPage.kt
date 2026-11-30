@@ -30,7 +30,8 @@ import com.conde.danikka.constants.TextFieldShape
 fun LoginPage(
     viewModel: SampleViewModel,
     onNavRegister: () -> Unit,
-    onLogin: () -> Unit
+    onLogin: () -> Unit,
+    onRecover: () -> Unit,
 ) {
     LoginPageBG()
     Column( horizontalAlignment = Alignment.CenterHorizontally) {
@@ -48,7 +49,7 @@ fun LoginPage(
                 GeneralTextFieldColors()
             )
             SecureTextField()
-            PasswordChangeText()
+            PasswordChangeText(onRecover)
             GeneralButton(onLogin, 325, content = {Text("Entrar")}, colors = DefaultButtonColors)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

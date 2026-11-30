@@ -30,6 +30,10 @@ fun NavigationSetup () {
                         navController.navigate("main") {
                         popUpTo("auth") {inclusive = true}
                         }
+
+                    },
+                    onRecover = {
+                        navController.navigate("forgot_password")
                     }
                 )
 
@@ -53,6 +57,7 @@ fun NavigationSetup () {
             }
             composable ("forgot_password") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
+                SenhaPage()
             }
             composable ("eula") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)

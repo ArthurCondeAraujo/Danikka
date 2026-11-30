@@ -13,8 +13,8 @@ import com.conde.danikka.components.testing.placeholder
 import com.conde.danikka.ui.theme.DarkText
 
 @Composable
-fun PasswordChangeText () {
+fun PasswordChangeText (onRecover: () -> Unit) {
     Box(Modifier.fillMaxWidth().absolutePadding(0.dp, 0.dp, 0.dp, 20.dp)) {
-        Text(text = "Esqueceu a sua senha?", Modifier.clickable { placeholder() },color = DarkText, fontWeight = FontWeight.Bold)
+        Text(text = "Esqueceu a sua senha?", Modifier.clickable { onRecover() },color = DarkText, fontWeight = FontWeight.Bold)
     }
 }

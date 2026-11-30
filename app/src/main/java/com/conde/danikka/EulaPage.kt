@@ -35,6 +35,7 @@ fun EulaPage() {
         GeneralButton(onClick = {}, 270, content = {Text("Retornar")}, colors = DefaultButtonColors)
             Spacer(Modifier.height(110.dp))
 
+
         GeneralDivider()
     }
 
