@@ -36,11 +36,11 @@ fun LoginPage(
     LoginPageBG()
     Column( horizontalAlignment = Alignment.CenterHorizontally) {
         Column() {
-            Spacer(Modifier.height(100.dp))
+                Spacer(Modifier.height(100.dp))
             DanikkaLogo()
         }
         Column(modifier = Modifier.width(IntrinsicSize.Max) .onGloballyPositioned{ coordinates -> logTest("Divider", "Width ${coordinates.size.width}") }, horizontalAlignment = Alignment.CenterHorizontally ) {
-            Spacer(Modifier.height(65.dp))
+                Spacer(Modifier.height(65.dp))
             GeneralTextField(
                 TextFieldState(initialText = "", initialSelection = TextRange.Zero),
                 width = 325,
@@ -53,8 +53,9 @@ fun LoginPage(
             GeneralButton(onLogin, 325, content = {Text("Entrar")}, colors = DefaultButtonColors)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.height(300.dp))
             GeneralDivider()
-            Spacer(Modifier.width(325.dp))
+                Spacer(Modifier.height(15.dp))
             RegisterText(onNavRegister)
         }
     }
