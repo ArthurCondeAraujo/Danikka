@@ -42,6 +42,7 @@ fun LoginPage(
             Spacer(Modifier.height(65.dp))
             GeneralTextField(
                 TextFieldState(initialText = "", initialSelection = TextRange.Zero),
+                width = 325,
                 "Digite seu nome de usuária",
                 TextFieldShape,
                 GeneralTextFieldColors()
