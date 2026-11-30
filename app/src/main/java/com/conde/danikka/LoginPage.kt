@@ -53,6 +53,7 @@ fun LoginPage(
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             GeneralDivider()
+            Spacer(Modifier.width(325.dp))
             RegisterText(onNavRegister)
         }
     }

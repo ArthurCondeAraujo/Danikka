@@ -1,6 +1,6 @@
 package com.conde.danikka.components.General
 
-import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -10,7 +10,7 @@ import com.conde.danikka.ui.theme.DarkBackground
 @Composable
 fun GeneralDivider () {
     HorizontalDivider (
-        modifier = Modifier.absolutePadding(0.dp, 300.dp, 0.dp, 15.dp),
+        modifier = Modifier.fillMaxWidth(),
         thickness = 3.dp,
         color = DarkBackground
     )
