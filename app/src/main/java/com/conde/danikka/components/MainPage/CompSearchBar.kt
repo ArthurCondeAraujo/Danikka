@@ -1,18 +1,31 @@
 
 package com.conde.danikka.components.MainPage
 
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.ui.Modifier
-import com.conde.danikka.constants.TextFieldShape
-import kotlinx.coroutines.launch
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 
+import androidx.compose.material3.*
+
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusModifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import org.w3c.dom.Text
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,89 +35,98 @@ fun CompSearchBar(
     width: Int,
     height: Int
 ) {
+    var query by remember { mutableStateOf("") }
+    var isFocused by remember { mutableStateOf(false) }
 
+    val focusManager = LocalFocusManager.current
 
-
-    // Estado do texto digitado
-    val textFieldState = rememberTextFieldState()
-
-    // Estado de expansão da barra
-    val searchBarState = rememberSearchBarState()
-
-    // Controle das animações
-    val scope = rememberCoroutineScope()
-
-    // Texto digitado
-    val query = textFieldState.text.toString()
-
-    // Resultados filtrados
-    val filteredItems = items.filter {
+    val fillteredItems = items.filter {
         it.contains(query, ignoreCase = true)
     }
 
-    // Campo de pesquisa reutilizado
-    val inputField: @Composable () -> Unit = {
-        SearchBarDefaults.InputField(
-            textFieldState = textFieldState,
-            searchBarState = searchBarState,
-
-            onSearch = { searchText ->
-                onSearch(searchText)
-                scope.launch {
-                    searchBarState.animateToCollapsed()
-                }
-            },
-
-            placeholder = {
-                Text("Pesquisar...")
-            },
-
-            colors = SearchBarDefaults.inputFieldColors(
-                focusedTextColor = Color(0xFF8A6EC2),
-                unfocusedTextColor = Color(0xFF8A6EC2),
-                cursorColor = Color(0xFF8A6EC2),
-                focusedPlaceholderColor = Color(0xFF8A6EC2),
-                unfocusedPlaceholderColor = Color(0xFF8A6EC2)
-            )
-        )
-    }
-
-    // Barra de pesquisa fechada
-    SearchBar(
-        state = searchBarState,
-        inputField = inputField,
-        modifier = Modifier.width(width.dp) .height(height.dp) .padding(0.dp),
-        shape = TextFieldShape,
-        colors = SearchBarDefaults.colors(
-            containerColor = Color(0xFF24173D),
-            dividerColor = Color(0xFF422E6A)
-        )
-    )
-
-
-    // Barra expandida
-    ExpandedFullScreenSearchBar(
-        state = searchBarState,
-        inputField = inputField,
-        modifier = Modifier.fillMaxWidth(),
-        collapsedShape = TextFieldShape
+    Column(
+        modifier = Modifier.width(width.dp)
     ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(height.dp)
+                .background(
+                    color = Color(0xFF24173D),
+                    shape = RoundedCornerShape(50.dp)
+                )
+                .border(
+                    width = 2.dp,
+                    color = Color(0xFF543477),
+                    shape = RoundedCornerShape(50.dp)
+                )
+                .padding(horizontal = 16.dp),
 
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth()
+            contentAlignment = Alignment.CenterStart
         ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+//                Icon(
+//                    painter = painterResource(id = R.drawable.),
+//                    contentDescription = "Pesquisar",
+//                    modifier = Modifier.size(32.dp)
+//                )
 
-            items(filteredItems) { result ->
+                BasicTextField(
+                    value = query,
 
-                ListItem(
-                    headlineContent = {
-                        Text(result)
+                    onValueChange = {
+                        query = it
                     },
 
-                    modifier = Modifier.fillMaxWidth(),
+                    Modifier
+                        .weight(1f) .onFocusChanged {
+                            isFocused = it.isFocused
+                        },
+                    singleLine = true,
 
+                    textStyle = TextStyle(
+                        color = Color(0xFF9B6BEA),
+                        fontSize = 14.sp
+                    ),
+
+                    cursorBrush = SolidColor(
+                        Color(0xFF9B6BEA)
+                    ),
+
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Search
+                    ),
+
+                    keyboardActions = KeyboardActions(
+                        onSearch = {
+                            onSearch(query)
+                            focusManager.clearFocus()
+                        }
+                    ),
+
+                    decorationBox = {innerTextField ->
+                        Box(
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (query.isEmpty()) {
+                                Text(
+                                    text = "Busca repositórios, usuárias",
+                                    color = Color(0xFF9B6BEA),
+                                    fontSize = 14.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            innerTextField()
+                        }
+                    }
                 )
             }
         }
     }
 }
+
+
