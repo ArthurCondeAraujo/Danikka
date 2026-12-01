@@ -2,6 +2,8 @@ package com.conde.danikka.constants
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
@@ -28,4 +30,9 @@ fun GeneralTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors
     focusedBorderColor = DarkInputBorder,
     unfocusedBorderColor = DarkInputBorder,
     unfocusedTextColor = DarkInputText
+)
+
+@Composable
+fun DarkCardColors(): CardColors = CardDefaults.cardColors(
+    containerColor = DarkInputBackground
 )
