@@ -134,6 +134,7 @@ fun MainPage(
                 SeeAllText {  }
             }
 
+            Spacer(Modifier.height(20.dp))
             Row() {
                 Carousel()
             }
