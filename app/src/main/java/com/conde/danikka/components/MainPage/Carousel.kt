@@ -1,6 +1,7 @@
 package com.conde.danikka.components.MainPage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +28,7 @@ import com.conde.danikka.ui.theme.DarkInputBorder
 import com.conde.danikka.ui.theme.DarkInputText
 import com.conde.danikka.ui.theme.DarkText
 import com.conde.danikka.ui.theme.DecorativeIcons
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun Carousel() {
@@ -40,75 +44,224 @@ fun Carousel() {
         when (page) {
             0 -> {
                 Card(
-                    modifier = Modifier.width(200.dp).height(150.dp),
+                    modifier = Modifier
+                        .width(290.dp)
+                        .height(180.dp),
                     colors = DarkCardColors(),
                     border = BorderStroke(2.dp,DarkInputBorder),
                 ) {
                     Column(
                         verticalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
                     ) {
-                        Spacer(Modifier.width(30.dp))
+                        Spacer(Modifier.height(15.dp))
                         GeneralIcon(com.conde.danikka.R.drawable.file_icon, 30, DarkInputText)
                         Text(
                             text = "dev-tools",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
-                            fontSize = 13.sp
+                            fontSize = 15.sp
                         )
+                        Spacer(Modifier.height(3.dp))
                         Text(
                             text = "Ferramentas e recursos de desenvolvimento",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
-                            fontSize = 10.sp
+                            fontSize = 13.sp
                         )
-                        GeneralIcon(com.conde.danikka.R.drawable.star_like, 30, DarkInputText)
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.star_like, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
                         Text(
                             text = "2.4k",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
-                            fontSize = 10.sp
-                        )
-                    }
-                    Row() {
-                        GeneralIcon(com.conde.danikka.R.drawable.star_like, 20, DarkInputText)
-                        Spacer(Modifier.width(30.dp))
-                        Text(
-                            text = "2.4k",
-                            modifier = Modifier.padding(3.dp),
-                            fontSize = 10.sp
+                            fontSize = 15.sp
                         )
                         Spacer(Modifier.width(20.dp))
 
-                        GeneralIcon(com.conde.danikka.R.drawable.share_icon, 30, DarkInputText)
+                        GeneralIcon(com.conde.danikka.R.drawable.share_icon, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
                         Text(
                             text = "310",
                             modifier = Modifier.padding(3.dp),
-                            fontSize = 10.sp
+                            color = DarkText,
+                            fontSize = 15.sp
                         )
                         Spacer(Modifier.width(30.dp))
 
+                        Surface(
+                            Modifier.width(48.dp) .height(28.dp),
+                            shape = RoundedCornerShape(50.dp),
+                            color = Color(0xFF191B45)
+                        ) {
+                            Text(
+                                text = "Python",
+                                color = Color(0xFF6B9CFF),
+                                fontSize = 10.sp,
+                                modifier = Modifier.padding(
+                                    horizontal = 18.dp,
+                                    vertical = 8.dp
+                                )
+                            )
+                        }
                     }
                 }
             }
             1 -> {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(150.dp)
+                    modifier = Modifier
+                        .width(290.dp)
+                        .height(180.dp),
+                    colors = DarkCardColors(),
+                    border = BorderStroke(2.dp,DarkInputBorder),
                 ) {
-                    Text(
-                        text = "B",
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
+                    ) {
+                        Spacer(Modifier.height(15.dp))
+                        GeneralIcon(com.conde.danikka.R.drawable.file_icon, 30, DarkInputText)
+                        Text(
+                            text = "dev-tools",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = "Ferramentas e recursos de desenvolvimento",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 13.sp
+                        )
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.star_like, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            text = "2.4k",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.width(20.dp))
+
+                        GeneralIcon(com.conde.danikka.R.drawable.share_icon, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            text = "310",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.width(30.dp))
+
+                        Surface(
+                            Modifier.width(55.dp) .height(32.dp),
+                            shape = RoundedCornerShape(50.dp),
+                            color = Color(0xFF191B45)
+                        ) {
+                            Text(
+                                text = "Python",
+                                color = Color(0xFF6B9CFF),
+                                fontSize = 8.sp,
+                                modifier = Modifier.padding(
+                                    horizontal = 15.dp,
+                                    vertical = 8.dp
+                                )
+                            )
+                        }
+                    }
                 }
             }
             2 -> {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(150.dp)
+                    modifier = Modifier
+                        .width(290.dp)
+                        .height(180.dp),
+                    colors = DarkCardColors(),
+                    border = BorderStroke(2.dp,DarkInputBorder),
                 ) {
-                    Text(
-                        text = "C",
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
+                    ) {
+                        Spacer(Modifier.height(15.dp))
+                        GeneralIcon(com.conde.danikka.R.drawable.file_icon, 30, DarkInputText)
+                        Text(
+                            text = "dev-tools",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = "Ferramentas e recursos de desenvolvimento",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 13.sp
+                        )
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 15.dp, end = 15.dp)
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.star_like, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            text = "2.4k",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.width(20.dp))
+
+                        GeneralIcon(com.conde.danikka.R.drawable.share_icon, 25, DarkInputText)
+                        Spacer(Modifier.width(7.dp))
+                        Text(
+                            text = "310",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                        Spacer(Modifier.width(30.dp))
+
+                        Surface(
+                            Modifier.width(48.dp) .height(28.dp),
+                            shape = RoundedCornerShape(50.dp),
+                            color = Color(0xFF191B45)
+                        ) {
+                            Text(
+                                text = "Python",
+                                color = Color(0xFF6B9CFF),
+                                fontSize = 10.sp,
+                                modifier = Modifier.padding(
+                                    horizontal = 18.dp,
+                                    vertical = 8.dp
+                                )
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -129,7 +282,9 @@ fun Carousel2() {
         when (page) {
             0 -> {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(150.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp)
                 ) {
                     Text(
                         text = "A",
@@ -139,7 +294,9 @@ fun Carousel2() {
             }
             1 -> {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(150.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp)
                 ) {
                     Text(
                         text = "B",
@@ -149,7 +306,9 @@ fun Carousel2() {
             }
             2 -> {
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(150.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp)
                 ) {
                     Text(
                         text = "C",
