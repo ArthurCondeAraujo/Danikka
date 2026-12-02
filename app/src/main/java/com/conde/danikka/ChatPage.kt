@@ -123,9 +123,6 @@ fun DmTopBar() {
 @Composable
 fun PostItem(post: Post) {
 
-    var liked by remember(post.id) {
-        mutableStateOf(false)
-    }
 
     Column(
         modifier = Modifier
