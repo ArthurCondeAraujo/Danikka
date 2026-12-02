@@ -8,33 +8,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.conde.danikka.components.General.GeneralIcon
-import com.conde.danikka.components.General.GeneralIconButton
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.conde.danikka.components.General.GeneralButton
+import com.conde.danikka.ui.theme.DarkBackground
 import com.conde.danikka.ui.theme.DarkText
+import com.conde.danikka.ui.theme.DarkWineBackground
+import com.conde.danikka.ui.theme.DarkWineLight
 import com.conde.danikka.ui.theme.DecorativeIcons
-
-// Paleta de cores
-private val Background = Color(0xFF200D27)
-private val HeaderColor = Color(0xFF450D2D)
-private val PrimaryPink = Color(0xFFC90049)
-private val TextWhite = Color(0xFFFFFFFF)
-private val SecondaryText = Color(0xFFE6DCE9)
-private val DividerColor = Color(0xFF43203F)
-
-// Dados de exemplo
 data class Post(
     val id: Int,
     val username: String,
@@ -46,31 +35,31 @@ data class Post(
 )
 
 @Composable
-fun DmScreen() {
+fun ChatPage() {
 
     val posts = listOf(
         Post(
             id = 1,
-            username = "Beatriz da Rocha Araki",
-            description = "O se liga no meu chavão cabeçudãum KKKKKKKK",
+            username = "Beatriz Rocha",
+            description = "Lorem ipsum dolor sit amet",
             imageRes = R.drawable.danikka_dark
         ),
         Post(
             id = 2,
-            username = "Beatriz da Rocha Araki",
-            description = "Bla bla bla bla chavão bla bla bla bla chavão bla",
+            username = "Beatriz Rocha",
+            description = "Lorem ipsum dolor sit amet",
             imageRes = R.drawable.danikka_dark
         ),
         Post(
             id = 3,
-            username = "Beatriz da Rocha Araki",
-            description = "Bla bla bla bla chavão bla bla chavão bla",
+            username = "Beatriz Rocha",
+            description = "Lorem ipsum dolor sit amet",
             imageRes = R.drawable.danikka_dark
         )
     )
 
     Scaffold(
-        containerColor = Background,
+        containerColor = DarkBackground,
         topBar = {
             DmTopBar()
         },
@@ -81,7 +70,7 @@ fun DmScreen() {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(DarkBackground)
                 .padding(innerPadding),
             contentPadding = PaddingValues(bottom = 8.dp)
         ) {
@@ -90,7 +79,7 @@ fun DmScreen() {
                 PostItem(post = post)
 
                 HorizontalDivider(
-                    color = DividerColor,
+                    color = DarkWineBackground,
                     thickness = 1.dp
                 )
             }
@@ -98,7 +87,6 @@ fun DmScreen() {
     }
 }
 
-// Cabeçalho
 @Composable
 fun DmTopBar() {
 
@@ -106,20 +94,14 @@ fun DmTopBar() {
         modifier = Modifier
             .fillMaxWidth()
             .height(60.dp)
-            .background(HeaderColor)
+            .background(DarkWineLight)
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painter = painterResource(id = R.drawable.danikka_dark),
-            contentDescription = ("Logoéprase"),
-            tint = PrimaryPink,
-            modifier = Modifier.size(38.dp)
-        )
+        GeneralIcon(R.drawable.danikka_dark, 38, DecorativeIcons)
     }
 }
 
-// Publicação
 @Composable
 fun PostItem(post: Post) {
 
@@ -135,39 +117,25 @@ fun PostItem(post: Post) {
             )
     ) {
 
-        // Informações do usuário
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            Box(
-                modifier = Modifier
-                    .size(33.dp)
-                    .clip(CircleShape)
-                    .background(PrimaryPink),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.user_icon_default),
-                    contentDescription = ("Foto de perfil"),
-                    tint = TextWhite,
-                    modifier = Modifier.size(25.dp)
-                )
-            }
+            GeneralIcon(R.drawable.user_icon_default,30,DecorativeIcons)
 
             Spacer(modifier = Modifier.width(11.dp))
 
             Column {
                 Text(
                     text = post.username,
-                    color = TextWhite,
+                    color = DarkText,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
                     text = post.description,
-                    color = SecondaryText,
+                    color = DarkText,
                     fontSize = 12.sp,
                     lineHeight = 15.sp
                 )
@@ -196,7 +164,7 @@ fun PostItem(post: Post) {
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                    GeneralIcon(R.drawable.like, size = 20, tintColor = DecorativeIcons)
+                    GeneralIcon(R.drawable.like, size = 20, tintColor = DarkText)
 
             }
 
@@ -209,14 +177,14 @@ fun PostItem(post: Post) {
                     // nd por enquanto
                 }
             ) {
-                    GeneralIcon(R.drawable.chatbubllep,20, tintColor = DarkText)
+                    GeneralIcon(R.drawable.chat_bubble,20, tintColor = DarkText)
 
 
                 Spacer(modifier = Modifier.width(5.dp))
 
                 Text(
                     text = post.comments,
-                    color = SecondaryText,
+                    color = DarkText,
                     fontSize = 13.sp
                 )
             }
@@ -230,13 +198,13 @@ fun PostItem(post: Post) {
                     // Implementaremos o compartilhamento depois
                 }
             ) {
-                GeneralIcon(R.drawable.compartilhaar, size = 20, tintColor = DarkText)
+                GeneralIcon(R.drawable.share, size = 20, tintColor = DarkText)
 
                 Spacer(modifier = Modifier.width(5.dp))
 
                 Text(
                     text = post.shares,
-                    color = SecondaryText,
+                    color = DarkText,
                     fontSize = 13.sp
                 )
             }

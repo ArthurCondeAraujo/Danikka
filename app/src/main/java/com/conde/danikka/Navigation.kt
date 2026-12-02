@@ -99,6 +99,10 @@ fun NavigationSetup () {
                     }
                 )
             }
+            composable ("chat") {
+                val viewModel = it.sharedViewModel<SampleViewModel>(navController)
+                ChatPage()
+            }
         }
     }
 }
