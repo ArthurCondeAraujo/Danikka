@@ -19,6 +19,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import com.conde.danikka.components.MainPage.MainNavBar
 import com.conde.danikka.ui.theme.DarkBackground
 import com.conde.danikka.ui.theme.DarkText
 import com.conde.danikka.ui.theme.DarkWineBackground
@@ -35,8 +37,9 @@ data class Post(
 )
 
 @Composable
-fun ChatPage() {
-
+fun ChatPage(
+    NavHostController: NavHostController
+) {
     val posts = listOf(
         Post(
             id = 1,
@@ -64,6 +67,7 @@ fun ChatPage() {
             DmTopBar()
         },
         bottomBar = {
+            MainNavBar(NavHostController)
         }
     ) { innerPadding ->
 
