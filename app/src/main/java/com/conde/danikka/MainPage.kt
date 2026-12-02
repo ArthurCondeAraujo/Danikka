@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +19,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -30,6 +32,7 @@ import com.conde.danikka.components.LoginPage.DanikkaLogo
 import com.conde.danikka.components.MainPage.Carousel
 import com.conde.danikka.components.MainPage.CompSearchBar
 import com.conde.danikka.components.MainPage.HomePage_BG
+import com.conde.danikka.components.MainPage.SeeAllText
 import com.conde.danikka.constants.DarkButtonColors
 import com.conde.danikka.constants.DarkCardColors
 import com.conde.danikka.constants.DefaultButtonColors
@@ -96,10 +99,19 @@ fun MainPage(){
                             modifier = Modifier.matchParentSize()
                         )
 
-                        Row() {
-                            Spacer(Modifier.width(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Start
+                        ) {
+                            Spacer(Modifier.width(20.dp))
                             Column() {
-                                GeneralButton({}, 175, 45, {Text("Banana")}, DefaultButtonColors)
+
+                                Spacer(Modifier.height(20.dp))
+                                Text("Bem-Vinda ao Danikka", color = DarkText, fontSize = 20.sp)
+                                Text("Uma comunidade para", color = DarkText, fontSize = 15.sp)
+                                Text("mulheres que amam programar", color = DarkText, fontSize = 15.sp)
+                                Spacer(Modifier.height(20.dp))
+                                GeneralButton({}, 175, 45, {Text("Explorar mais")}, DefaultButtonColors)
                             }
                         }
                     }
@@ -108,19 +120,17 @@ fun MainPage(){
             Spacer(Modifier.height(15.dp))
 
             Row(
-
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                GeneralIcon(R.drawable.star, 50, DecorativeIcons)
-                Text("Repositórios em destaque", color = DarkText, fontSize = 5.sp)
+                Spacer(Modifier.width(15.dp))
+                GeneralIcon(R.drawable.star, 30, DecorativeIcons)
+                Spacer(Modifier.width(10.dp))
 
+                Text("Repositórios em destaque", color = DarkText, fontSize = 15.sp)
 
-                GeneralButton(
-                    {},
-                    150,
-                    45,
-                    content = { Text("Ver tudo")},
-                    colors =  DefaultButtonColors
-                )
+                Spacer(Modifier.width(25.dp))
+
+                SeeAllText {  }
             }
 
             Row() {
