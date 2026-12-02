@@ -20,7 +20,6 @@ import com.conde.danikka.components.LoginPage.LoginPageBG
 import com.conde.danikka.constants.DefaultButtonColors
 import com.conde.danikka.constants.GeneralTextFieldColors
 import com.conde.danikka.constants.TextFieldShape
-import com.conde.danikka.ui.theme.DarkRegisterButton
 import com.conde.danikka.ui.theme.DarkText
 
 @Composable
@@ -52,7 +51,7 @@ fun ChavePage(){
 
                 Spacer(Modifier.height(110.dp))
 
-            GeneralButton(onClick = {}, width = 350, content = {Text("Validar chave de acesso", fontSize = 15.sp )}, colors = DefaultButtonColors)
+            GeneralButton(onClick = {}, width = 350, 45, content = {Text("Validar chave de acesso", fontSize = 15.sp )}, colors = DefaultButtonColors)
                 Spacer(Modifier.height(70.dp))
             Text(text = "Ja tem uma conta? Faça Login", color = DarkText)
         }

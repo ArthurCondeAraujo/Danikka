@@ -50,7 +50,7 @@ fun LoginPage(
             )
             SecureTextField()
             PasswordChangeText(onRecover)
-            GeneralButton(onLogin, 325, content = {Text("Entrar")}, colors = DefaultButtonColors)
+            GeneralButton(onLogin, 325, 45, content = {Text("Entrar")}, colors = DefaultButtonColors)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Spacer(Modifier.height(300.dp))
