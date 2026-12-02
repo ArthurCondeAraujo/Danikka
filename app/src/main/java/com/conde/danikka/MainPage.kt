@@ -29,6 +29,7 @@ import com.conde.danikka.components.General.GeneralIcon
 import com.conde.danikka.components.General.GeneralIconButton
 import com.conde.danikka.components.LoginPage.DanikkaLogo
 import com.conde.danikka.components.MainPage.Carousel
+import com.conde.danikka.components.MainPage.Carousel2
 import com.conde.danikka.components.MainPage.CompSearchBar
 import com.conde.danikka.components.MainPage.HomePage_BG
 import com.conde.danikka.components.MainPage.SeeAllText
@@ -134,9 +135,16 @@ fun MainPage(
                 SeeAllText {  }
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(15.dp))
             Row() {
                 Carousel()
+            }
+            Spacer(Modifier.height(15.dp))
+            Row() {
+                Text("Explorar por categoria", color = DarkText, fontSize = 15.sp)
+            }
+            Row() {
+                Carousel2()
             }
         }
     }

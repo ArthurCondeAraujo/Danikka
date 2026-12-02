@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,8 +39,8 @@ fun Carousel() {
     HorizontalPager(
         state = pagerState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 15.dp),
-        pageSpacing = 16.dp
+        contentPadding = PaddingValues(horizontal = 5.dp),
+        pageSpacing = 1.dp
     ) { page ->
         when (page) {
             0 -> {
@@ -99,16 +100,16 @@ fun Carousel() {
                         Spacer(Modifier.width(30.dp))
 
                         Surface(
-                            Modifier.width(48.dp) .height(28.dp),
+                            Modifier.width(75.dp) .height(35.dp),
                             shape = RoundedCornerShape(50.dp),
                             color = Color(0xFF191B45)
                         ) {
                             Text(
                                 text = "Python",
                                 color = Color(0xFF6B9CFF),
-                                fontSize = 10.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier.padding(
-                                    horizontal = 18.dp,
+                                    horizontal = 11.dp,
                                     vertical = 8.dp
                                 )
                             )
@@ -131,16 +132,16 @@ fun Carousel() {
                             .padding(start = 15.dp, end = 15.dp)
                     ) {
                         Spacer(Modifier.height(15.dp))
-                        GeneralIcon(com.conde.danikka.R.drawable.file_icon, 30, DarkInputText)
+                        GeneralIcon(com.conde.danikka.R.drawable.pc_icon, 30, DarkInputText)
                         Text(
-                            text = "dev-tools",
+                            text = "starter-project",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
                         )
                         Spacer(Modifier.height(3.dp))
                         Text(
-                            text = "Ferramentas e recursos de desenvolvimento",
+                            text = "Template de projetos para iniciantes e conceitos base",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 13.sp
@@ -155,7 +156,7 @@ fun Carousel() {
                         GeneralIcon(com.conde.danikka.R.drawable.star_like, 25, DarkInputText)
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            text = "2.4k",
+                            text = "1.8k",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
@@ -165,7 +166,7 @@ fun Carousel() {
                         GeneralIcon(com.conde.danikka.R.drawable.share_icon, 25, DarkInputText)
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            text = "310",
+                            text = "243",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
@@ -173,16 +174,16 @@ fun Carousel() {
                         Spacer(Modifier.width(30.dp))
 
                         Surface(
-                            Modifier.width(55.dp) .height(32.dp),
+                            Modifier.width(75.dp) .height(35.dp),
                             shape = RoundedCornerShape(50.dp),
                             color = Color(0xFF191B45)
                         ) {
                             Text(
-                                text = "Python",
+                                text = "TypeScript",
                                 color = Color(0xFF6B9CFF),
-                                fontSize = 8.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier.padding(
-                                    horizontal = 15.dp,
+                                    horizontal = 11.dp,
                                     vertical = 8.dp
                                 )
                             )
@@ -205,16 +206,16 @@ fun Carousel() {
                             .padding(start = 15.dp, end = 15.dp)
                     ) {
                         Spacer(Modifier.height(15.dp))
-                        GeneralIcon(com.conde.danikka.R.drawable.file_icon, 30, DarkInputText)
+                        GeneralIcon(com.conde.danikka.R.drawable.code_file_icon, 30, DarkInputText)
                         Text(
-                            text = "dev-tools",
+                            text = "code-snippets",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
                         )
                         Spacer(Modifier.height(3.dp))
                         Text(
-                            text = "Ferramentas e recursos de desenvolvimento",
+                            text = "Coleção de códigos úteis, exemplos práticos",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 13.sp
@@ -229,7 +230,7 @@ fun Carousel() {
                         GeneralIcon(com.conde.danikka.R.drawable.star_like, 25, DarkInputText)
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            text = "2.4k",
+                            text = "1.37k",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
@@ -239,7 +240,7 @@ fun Carousel() {
                         GeneralIcon(com.conde.danikka.R.drawable.share_icon, 25, DarkInputText)
                         Spacer(Modifier.width(7.dp))
                         Text(
-                            text = "310",
+                            text = "173",
                             modifier = Modifier.padding(3.dp),
                             color = DarkText,
                             fontSize = 15.sp
@@ -247,16 +248,16 @@ fun Carousel() {
                         Spacer(Modifier.width(30.dp))
 
                         Surface(
-                            Modifier.width(48.dp) .height(28.dp),
+                            Modifier.width(75.dp) .height(35.dp),
                             shape = RoundedCornerShape(50.dp),
                             color = Color(0xFF191B45)
                         ) {
                             Text(
-                                text = "Python",
+                                text = "Java",
                                 color = Color(0xFF6B9CFF),
-                                fontSize = 10.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier.padding(
-                                    horizontal = 18.dp,
+                                    horizontal = 11.dp,
                                     vertical = 8.dp
                                 )
                             )
@@ -277,19 +278,32 @@ fun Carousel2() {
         state = pagerState,
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 32.dp),
-        pageSpacing = 16.dp
+        pageSpacing = 1.dp
     ) { page ->
         when (page) {
             0 -> {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp)
+                        .width(145.dp)
+                        .height(60.dp),
+                    colors = DarkCardColors(),
+                    border = BorderStroke(2.dp,DarkInputBorder)
                 ) {
-                    Text(
-                        text = "A",
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxHeight() .fillMaxWidth(),
+
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.code_icon, 30, DarkInputText)
+                        Text(
+                            text = "Projetos",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                    }
+
                 }
             }
             1 -> {
