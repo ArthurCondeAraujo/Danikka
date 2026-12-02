@@ -316,7 +316,7 @@ fun Carousel2() {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        GeneralIcon(com.conde.danikka.R.drawable.code_icon, 30, DarkInputText)
+                        GeneralIcon(com.conde.danikka.R.drawable.cap_icon, 30, DarkInputText)
                         Text(
                             text = "Tutoriais",
                             modifier = Modifier.padding(3.dp),
@@ -341,7 +341,7 @@ fun Carousel2() {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        GeneralIcon(com.conde.danikka.R.drawable.code_icon, 30, DarkInputText)
+                        GeneralIcon(com.conde.danikka.R.drawable.book_icon, 30, DarkInputText)
                         Text(
                             text = "Biblioteca",
                             modifier = Modifier.padding(3.dp),
