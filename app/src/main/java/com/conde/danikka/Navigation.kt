@@ -57,7 +57,7 @@ fun NavigationSetup () {
             }
             composable ("forgot_password") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
-                SenhaPage()
+                RecoverPassword()
             }
             composable ("eula") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)

@@ -1,28 +1,26 @@
 package com.conde.danikka
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import com.conde.danikka.components.General.GeneralButton
 import com.conde.danikka.components.General.GeneralDivider
+import com.conde.danikka.components.General.GeneralTextField
 import com.conde.danikka.components.LoginPage.DanikkaLogo
 import com.conde.danikka.components.LoginPage.LoginPageBG
-import com.conde.danikka.components.RegisterPage.BirthdayField
-import com.conde.danikka.components.RegisterPage.EmailField
 import com.conde.danikka.components.RegisterPage.EulaText
 import com.conde.danikka.components.RegisterPage.LoginText
-import com.conde.danikka.components.RegisterPage.NameCreationField
 import com.conde.danikka.components.RegisterPage.SecureTextField2
-import com.conde.danikka.components.testing.logTest
 import com.conde.danikka.constants.DefaultButtonColors
+import com.conde.danikka.constants.GeneralTextFieldColors
+import com.conde.danikka.constants.TextFieldShape
 
 @Composable
 fun RegisterPage(
@@ -37,16 +35,42 @@ fun RegisterPage(
             Spacer(Modifier.height(135.dp))
             DanikkaLogo()
         }
-        Column(modifier = Modifier.width(IntrinsicSize.Max) .onGloballyPositioned{ coordinates -> logTest("Divider", "Width ${coordinates.size.width}") }, horizontalAlignment = Alignment.CenterHorizontally ) {
-            NameCreationField()
-            EmailField()
+        Column( horizontalAlignment = Alignment.CenterHorizontally ) {
+                Spacer(Modifier.height(30.dp))
+            GeneralTextField(
+                TextFieldState(initialText = "", initialSelection = TextRange.Zero),
+                width = 325,
+                "Nome de Usuária",
+                TextFieldShape,
+                GeneralTextFieldColors()
+            )
+                Spacer(Modifier.height(20.dp))
+            GeneralTextField(
+                TextFieldState(initialText = "", initialSelection = TextRange.Zero),
+                width = 325,
+                "E-mail",
+                TextFieldShape,
+                GeneralTextFieldColors()
+            )
+                Spacer(Modifier.height(20.dp))
             SecureTextField2()
-            BirthdayField()
+                Spacer(Modifier.height(20.dp))
+            GeneralTextField(
+                TextFieldState(initialText = "", initialSelection = TextRange.Zero),
+                width = 325,
+                "Data de Nascimento",
+                TextFieldShape,
+                GeneralTextFieldColors()
+            )
+                Spacer(Modifier.height(20.dp))
             EulaText(onNavEula)
+                Spacer(Modifier.height(10.dp))
             GeneralButton(onRegister, 325, 45, content = {Text("Registrar")}, colors = DefaultButtonColors)
+                Spacer(Modifier.height(110.dp))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             GeneralDivider()
+            Spacer(Modifier.height(20.dp))
             LoginText(onNavLogin)
         }
     }

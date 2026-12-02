@@ -1,7 +1,6 @@
 package com.conde.danikka.components.RegisterPage
 
-import androidx.compose.foundation.layout.absolutePadding
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -19,8 +18,8 @@ import com.conde.danikka.ui.theme.DarkInputText
 fun SecureTextField2() {
     OutlinedSecureTextField(
         state = TextFieldState(initialText = "", initialSelection = TextRange.Zero),
-        modifier = Modifier.fillMaxWidth().absolutePadding(0.dp, 20.dp),
-        placeholder = { Text("Crie sua Senha") },
+        modifier = Modifier.width(325.dp),
+        placeholder = { Text("Crie sua senha") },
         shape = TextFieldShape,
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = DarkInputBackground,

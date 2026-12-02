@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.dp
 import com.conde.danikka.components.General.GeneralButton
@@ -21,7 +20,6 @@ import com.conde.danikka.components.LoginPage.LoginPageBG
 import com.conde.danikka.components.LoginPage.PasswordChangeText
 import com.conde.danikka.components.LoginPage.RegisterText
 import com.conde.danikka.components.LoginPage.SecureTextField
-import com.conde.danikka.components.testing.logTest
 import com.conde.danikka.constants.DefaultButtonColors
 import com.conde.danikka.constants.GeneralTextFieldColors
 import com.conde.danikka.constants.TextFieldShape
@@ -39,7 +37,7 @@ fun LoginPage(
                 Spacer(Modifier.height(100.dp))
             DanikkaLogo()
         }
-        Column(modifier = Modifier.width(IntrinsicSize.Max) .onGloballyPositioned{ coordinates -> logTest("Divider", "Width ${coordinates.size.width}") }, horizontalAlignment = Alignment.CenterHorizontally ) {
+        Column(modifier = Modifier.width(IntrinsicSize.Max), horizontalAlignment = Alignment.CenterHorizontally ) {
                 Spacer(Modifier.height(65.dp))
             GeneralTextField(
                 TextFieldState(initialText = "", initialSelection = TextRange.Zero),
