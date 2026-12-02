@@ -6,15 +6,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.conde.danikka.components.General.GeneralIcon
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -45,19 +44,19 @@ fun ChatPage(
             id = 1,
             username = "Beatriz Rocha",
             description = "Lorem ipsum dolor sit amet",
-            imageRes = R.drawable.danikka_dark
+            imageRes = R.drawable.placeholder_image
         ),
         Post(
             id = 2,
             username = "Beatriz Rocha",
             description = "Lorem ipsum dolor sit amet",
-            imageRes = R.drawable.danikka_dark
+            imageRes = R.drawable.placeholder_image
         ),
         Post(
             id = 3,
             username = "Beatriz Rocha",
             description = "Lorem ipsum dolor sit amet",
-            imageRes = R.drawable.danikka_dark
+            imageRes = R.drawable.placeholder_image
         )
     )
 
@@ -145,17 +144,17 @@ fun PostItem(post: Post) {
                 )
             }
         }
-
-        // Imagem da publicação
-        Image(
-            painter = painterResource(id = post.imageRes),
-            contentDescription = "Imagem da publicação",
-            modifier = Modifier
-                .padding(start = 60.dp, top = 8.dp)
-                .fillMaxWidth()
-                .height(152.dp)
-                .clip(RoundedCornerShape(8.dp))
-        )
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.Start, modifier = Modifier.width(200.dp)) {
+            Spacer(Modifier.width(35.dp))
+            Card() {
+                Image(
+                    painter = painterResource(id = post.imageRes),
+                    contentDescription = "Imagem da publicação",
+                    modifier = Modifier.fillMaxSize(    )
+                )
+            }
+        }
 
         // Interações
         Row(
