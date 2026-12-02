@@ -44,7 +44,7 @@ fun SenhaPage() {
             GeneralTextFieldColors()
         )
              Spacer(Modifier.height(250.dp))
-        GeneralButton(onClick = {}, 350, content = {Text("Enviar chave de acesso", fontSize = 15.sp)}, colors = DefaultButtonColors)
+        GeneralButton(onClick = {}, 350, 45, content = {Text("Enviar chave de acesso", fontSize = 15.sp)}, colors = DefaultButtonColors)
              Spacer(Modifier.height(130.dp))
         GeneralDivider()
              Spacer(Modifier.height(20.dp))

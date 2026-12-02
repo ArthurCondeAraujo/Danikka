@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun GeneralIconButton (iconId: Int, iconSize: Int, iconTint: Color, onPress: () -> Unit , buttonSize: Int) {
     IconButton(
+
         onClick = { onPress() },
         modifier = Modifier.size(buttonSize.dp)
     ) {

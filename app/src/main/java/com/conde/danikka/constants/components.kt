@@ -22,6 +22,13 @@ val DefaultButtonColors =  ButtonColors(
     disabledContentColor = DarkText
 )
 
+val DarkButtonColors =  ButtonColors(
+    containerColor = DarkInputBackground,
+    contentColor = DarkText,
+    disabledContainerColor = DarkInputBackground,
+    disabledContentColor = DarkText
+)
+
 @Composable
 fun GeneralTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
     focusedContainerColor = DarkInputBackground,

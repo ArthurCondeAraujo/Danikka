@@ -43,7 +43,7 @@ fun RegisterPage(
             SecureTextField2()
             BirthdayField()
             EulaText(onNavEula)
-            GeneralButton(onRegister, 325, content = {Text("Registrar")}, colors = DefaultButtonColors)
+            GeneralButton(onRegister, 325, 45, content = {Text("Registrar")}, colors = DefaultButtonColors)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             GeneralDivider()
