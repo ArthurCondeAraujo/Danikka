@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import com.conde.danikka.models.SampleViewModel
 
 @Composable
 fun NavigationSetup () {
@@ -57,11 +58,33 @@ fun NavigationSetup () {
             }
             composable ("forgot_password") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
-                RecoverPassword()
+                RecoveryPage(
+                    onSendCode = {
+                        navController.navigate("recovery_code")
+                    },
+                    onReturn = {
+                        navController.navigate("login")
+                    }
+                )
+            }
+            composable ("recovery_code") {
+                val viewModel = it.sharedViewModel<SampleViewModel>(navController)
+                RecoverPassword(
+                    onRecover = {
+                        navController.navigate("main")
+                    },
+                    onReturn = {
+                        navController.navigate("login")
+                    }
+                )
             }
             composable ("eula") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
-                EulaPage()
+                EulaPage(
+                    onReturn = {
+                        navController.navigate("register")
+                    }
+                )
             }
         }
         navigation(
@@ -70,7 +93,11 @@ fun NavigationSetup () {
         ) {
             composable ("main_screen") {
                 val viewModel = it.sharedViewModel<SampleViewModel>(navController)
-                MainPage()
+                MainPage(
+                    onLogout = {
+                        navController.navigate("auth")
+                    }
+                )
             }
         }
     }

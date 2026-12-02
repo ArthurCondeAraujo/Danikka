@@ -1,4 +1,4 @@
-package com.conde.danikka
+package com.conde.danikka.models
 
 import androidx.lifecycle.ViewModel
 

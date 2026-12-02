@@ -1,5 +1,6 @@
 package com.conde.danikka
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +26,10 @@ import com.conde.danikka.constants.TextFieldShape
 import com.conde.danikka.ui.theme.DarkText
 
 @Composable
-fun RecoverPassword(){
+fun RecoverPassword(
+    onRecover: () -> Unit,
+    onReturn: () -> Unit,
+){
     LoginPageBG()
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
@@ -93,10 +97,10 @@ fun RecoverPassword(){
         }
 
             Spacer(Modifier.height(110.dp))
-        GeneralButton(onClick = {}, width = 350, 45, content = {Text("Validar chave de acesso", fontSize = 15.sp )}, colors = DefaultButtonColors)
+        GeneralButton(onClick = {onRecover()}, width = 350, 45, content = {Text("Validar chave de acesso", fontSize = 15.sp )}, colors = DefaultButtonColors)
             Spacer(Modifier.height(70.dp))
         GeneralDivider()
             Spacer(Modifier.height(20.dp))
-        Text(text = "Ja tem uma conta? Faça Login", color = DarkText)
+        Text(modifier = Modifier.clickable(onClick = {onReturn()}), text = "Ja tem uma conta? Faça Login", color = DarkText)
     }
 }

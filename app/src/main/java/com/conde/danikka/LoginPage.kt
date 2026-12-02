@@ -23,6 +23,7 @@ import com.conde.danikka.components.LoginPage.SecureTextField
 import com.conde.danikka.constants.DefaultButtonColors
 import com.conde.danikka.constants.GeneralTextFieldColors
 import com.conde.danikka.constants.TextFieldShape
+import com.conde.danikka.models.SampleViewModel
 
 @Composable
 fun LoginPage(

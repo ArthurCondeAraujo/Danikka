@@ -25,7 +25,9 @@ import com.conde.danikka.ui.theme.DarkInputBorder
 import com.conde.danikka.ui.theme.DarkText
 
 @Composable
-fun EulaPage() {
+fun EulaPage(
+    onReturn: () -> Unit
+) {
     LoginPageBG()
     Column(horizontalAlignment = Alignment.CenterHorizontally ) {
 
@@ -45,7 +47,7 @@ fun EulaPage() {
         }
             Spacer(Modifier.height(60.dp))
 
-        GeneralButton(onClick = {}, 270, 45, content = {Text("Retornar")}, colors = DefaultButtonColors)
+        GeneralButton(onClick = {onReturn()}, 270, 45, content = {Text("Retornar")}, colors = DefaultButtonColors)
             Spacer(Modifier.height(110.dp))
 
 

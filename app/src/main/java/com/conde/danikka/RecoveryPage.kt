@@ -1,5 +1,6 @@
 package com.conde.danikka
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -24,7 +25,10 @@ import com.conde.danikka.ui.theme.DarkText
 
 
 @Composable
-fun SenhaPage() {
+fun RecoveryPage(
+    onSendCode: () -> Unit,
+    onReturn: () -> Unit,
+) {
     LoginPageBG()
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
@@ -44,11 +48,11 @@ fun SenhaPage() {
             GeneralTextFieldColors()
         )
              Spacer(Modifier.height(250.dp))
-        GeneralButton(onClick = {}, 350, 45, content = {Text("Enviar chave de acesso", fontSize = 15.sp)}, colors = DefaultButtonColors)
+        GeneralButton(onClick = {onSendCode()}, 350, 45, content = {Text("Enviar chave de acesso", fontSize = 15.sp)}, colors = DefaultButtonColors)
              Spacer(Modifier.height(130.dp))
         GeneralDivider()
              Spacer(Modifier.height(20.dp))
-        Text(text = "Ja tem uma conta? Faça Login", color = DarkText)
+        Text(modifier = Modifier.clickable(onClick = {onReturn()}), text = "Ja tem uma conta? Faça Login", color = DarkText)
 
     }
 }
