@@ -1,9 +1,7 @@
 package com.conde.danikka.components.MainPage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -12,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -22,13 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.R
 import com.conde.danikka.components.General.GeneralIcon
 import com.conde.danikka.constants.DarkCardColors
 import com.conde.danikka.ui.theme.DarkInputBorder
 import com.conde.danikka.ui.theme.DarkInputText
 import com.conde.danikka.ui.theme.DarkText
-import com.conde.danikka.ui.theme.DecorativeIcons
 import androidx.compose.ui.graphics.Color
 
 @Composable
@@ -38,9 +35,8 @@ fun Carousel() {
 
     HorizontalPager(
         state = pagerState,
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 5.dp),
-        pageSpacing = 1.dp
+        pageSize = PageSize.Fixed(290.dp),
+        pageSpacing = 10.dp
     ) { page ->
         when (page) {
             0 -> {
@@ -277,15 +273,15 @@ fun Carousel2() {
     HorizontalPager(
         state = pagerState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 32.dp),
-        pageSpacing = 1.dp
+        pageSize = PageSize.Fixed(145.dp),
+        pageSpacing = 10.dp
     ) { page ->
         when (page) {
             0 -> {
                 Card(
                     modifier = Modifier
                         .width(145.dp)
-                        .height(60.dp),
+                        .height(50.dp),
                     colors = DarkCardColors(),
                     border = BorderStroke(2.dp,DarkInputBorder)
                 ) {
@@ -309,25 +305,51 @@ fun Carousel2() {
             1 -> {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp)
+                        .width(145.dp)
+                        .height(50.dp),
+                    colors = DarkCardColors(),
+                    border = BorderStroke(2.dp,DarkInputBorder)
                 ) {
-                    Text(
-                        text = "B",
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxHeight() .fillMaxWidth(),
+
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.code_icon, 30, DarkInputText)
+                        Text(
+                            text = "Tutoriais",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                    }
+
                 }
             }
             2 -> {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(150.dp)
+                        .width(145.dp)
+                        .height(50.dp),
+                    colors = DarkCardColors(),
+                    border = BorderStroke(2.dp,DarkInputBorder)
                 ) {
-                    Text(
-                        text = "C",
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxHeight() .fillMaxWidth(),
+
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        GeneralIcon(com.conde.danikka.R.drawable.code_icon, 30, DarkInputText)
+                        Text(
+                            text = "Biblioteca",
+                            modifier = Modifier.padding(3.dp),
+                            color = DarkText,
+                            fontSize = 15.sp
+                        )
+                    }
+
                 }
             }
         }
