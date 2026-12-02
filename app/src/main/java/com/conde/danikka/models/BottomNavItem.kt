@@ -1,9 +1,12 @@
 package com.conde.danikka.models
 
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
+
 
 data class BottomNavItem (
     val label: String,
-    val icon: ImageVector,
-    val route: String
+    val icon: Int,
+    val route: String,
+    val size: Int,
+    val tint: Color
 )

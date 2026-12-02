@@ -96,7 +96,14 @@ fun NavigationSetup () {
                 MainPage(
                     onLogout = {
                         navController.navigate("auth")
-                    }
+                    },
+                    NavHostController = navController
+                )
+            }
+            composable ("chat") {
+                val viewModel = it.sharedViewModel<SampleViewModel>(navController)
+                ChatPage(
+                    NavHostController = navController
                 )
             }
         }
